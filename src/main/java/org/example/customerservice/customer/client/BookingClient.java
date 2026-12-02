@@ -1,5 +1,7 @@
 package org.example.customerservice.customer.client;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,6 +17,8 @@ import java.time.Duration;
 
 @Component
 public class BookingClient {
+
+    private static final Logger logger = LoggerFactory.getLogger(BookingClient.class);
 
     private final RestClient restClient;
 
@@ -56,6 +60,7 @@ public class BookingClient {
     }
 
     private ResponseStatusException bookingServiceUnavailable() {
+        logger.error("Bokningstjänsten är otillgänglig eller gav ett oväntat svar.");
         return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "Bokningstjänsten kan inte bekräfta kundens bokningar just nu. Försök igen senare.");
     }
