@@ -8,6 +8,8 @@ import org.example.customerservice.customer.model.LoginRequest;
 import org.example.customerservice.customer.model.UpdateCustomerRequest;
 import org.example.customerservice.customer.repository.CustomerRepository;
 import org.example.customerservice.utils.encoder.Encoder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,6 +21,8 @@ import java.util.Locale;
 
 @Service
 public class CustomerService {
+
+    private static final Logger logger = LoggerFactory.getLogger(CustomerService.class);
 
     private static final int MAX_PASSWORD_BYTES = 72;
 
@@ -38,6 +42,7 @@ public class CustomerService {
     public void deleteCustomer(long id) {
         Customer customer = findCustomer(id);
         if (bookingClient.hasActiveBookings(id)) {
+            logger.warn("Kundradering nekades på grund av aktiva bokningar.");
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Kunden har aktiva bokningar och kan inte raderas");
         }
@@ -59,7 +64,9 @@ public class CustomerService {
                 request.phoneNumber(), Encoder.hashPassword(request.password())
         );
         try {
-            return CustomerResponse.from(customerRepository.save(customer));
+            CustomerResponse response = CustomerResponse.from(customerRepository.save(customer));
+            logger.info("Kundregistreringen lyckades.");
+            return response;
         } catch (DataIntegrityViolationException exception) {
             if (customerRepository.findByEmail(email) != null) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "E-postadressen är redan registrerad");
