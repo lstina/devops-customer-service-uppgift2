@@ -44,7 +44,7 @@ class CustomerServiceTest {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
                 () -> customerService.deleteCustomer(customerId));
 
-        assertEquals(HttpStatus.CONFLICT, error.getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
         verify(bookingClient).hasActiveBookings(customerId);
         verify(customerRepository, never()).delete(any(Customer.class));
     }
