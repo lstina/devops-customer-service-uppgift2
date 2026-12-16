@@ -4,11 +4,22 @@ Projektet ingår i kursuppgiften Teamarbete & drift och bygger vidare på kundtj
 
 Kundtjänsten använder Java 25, Spring Boot och MySQL. Den har ett REST-API för registrering, inloggning, profiländring och kontoradering. Före en kontoradering frågar kundtjänsten bokningstjänsten om kunden har aktiva bokningar.
 
-## Branchstrategi och pull requests
+## Branchstrategi och arbetsflöde via pull requests
 
 Arbetet planeras med GitHub Issues och följs upp på en Kanban-tavla med kolumnerna Todo, In Progress, Review och Done.
 
 Ändringar görs på separata feature-branches och mergas till main via pull requests. PR-mallen innehåller frågor om vad som ändrats, varför och hur det har testats. Ändringarna och CI-resultatet kontrolleras före merge. En PR som slutför ett ärende kopplas till det med `Closes #nummer`.
+
+## Merge-konflikt
+
+En avsiktlig merge-konflikt skapades genom att två feature-branches ändrade samma rubrik i README.md.
+
+När PR #11 mergades till main uppstod en konflikt i PR #12.
+
+Konflikten löstes lokalt genom att köra `git merge origin/main`, kombinera de två rubrikerna och ta bort konfliktmarkörerna. Därefter markerades filen som löst med `git add README.md`.
+
+- [PR #11](https://github.com/lstina/devops-customer-service-uppgift2/pull/11)
+- [PR #12](https://github.com/lstina/devops-customer-service-uppgift2/pull/12)
 
 ## CI med GitHub Actions
 
