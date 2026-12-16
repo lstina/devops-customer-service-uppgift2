@@ -55,6 +55,10 @@ Kunden fanns kvar efter båda lokala raderingsförsöken. De kontrollerade loggm
 
 Spring Boot Actuator ger en hälsokontroll på `/actuator/health`. Railway använder `/actuator/health` som healthcheck. Den driftsatta tjänsten svarade med HTTP `200` och status `UP`. Actuator exponerar endast hälsokontrollen via HTTP och döljer komponent- och databasdetaljer.
 
+Den [publika hälsokontrollen](https://devops-customer-service-uppgift2-production.up.railway.app/actuator/health) är tillgänglig utan inloggning.
+
+Railways publika domän leder till Actuator på port `8082`. Kund-API:t lyssnar på port `8083` och är bundet till `127.0.0.1` i containern. Ett publikt anrop till `/api/customers/1` gav HTTP `404`, medan motsvarande anrop inifrån containern gav HTTP `200`.
+
 ## Starta och testa lokalt
 
 Använd Java 25 och en separat lokal MySQL-databas. Ange följande miljövariabler i den lokala körkonfigurationen i IntelliJ:
