@@ -4,7 +4,7 @@ Projektet ingår i kursuppgiften Teamarbete & drift och bygger vidare på kundtj
 
 Kundtjänsten använder Java 25, Spring Boot och MySQL. Den har ett REST-API för registrering, inloggning, profiländring och kontoradering. Före en kontoradering frågar kundtjänsten bokningstjänsten om kunden har aktiva bokningar.
 
-## Arbetsflöde och branchstrategi
+## Arbetsflöde från feature-branch till main
 
 Arbetet planeras med GitHub Issues och följs upp på en Kanban-tavla med kolumnerna Todo, In Progress, Review och Done.
 
